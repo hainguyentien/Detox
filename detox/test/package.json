@@ -8,7 +8,7 @@
   "scripts": {
     "test": "tsc && tslint types/*.ts",
     "postinstall": "node scripts/postinstall.js",
-    "start": "react-native start",
+    "start": "node init && react-native start",
     "packager": "react-native start",
     "detox-server": "detox run-server",
     "e2e:ios": "detox test -c ios.sim.release",
@@ -19,10 +19,10 @@
     "e2e:android-debug": "detox test -c android.emu.debug",
     "integration": "jest --clearCache && jest unit --config integration/config.js -w 1 .",
     "integration-update-snapshots": "npm run integration -- -u",
-    "build:ios": "detox build -c ios.sim.release",
-    "build:ios-debug": "detox build -c ios.sim.debug",
-    "build:android": "detox build -c android.emu.release",
-    "build:android-debug": "detox build -c android.emu.debug",
+    "build:ios": "node init && detox build -c ios.sim.release",
+    "build:ios-debug": "node init && detox build -c ios.sim.debug",
+    "build:android": "node init && detox build -c android.emu.release",
+    "build:android-debug": "node init && detox build -c android.emu.debug",
     "clean:android": "pushd android && rm -fr ../android/detox/build/ && ./gradlew clean && popd",
     "verify-artifacts:ios": "jest ./scripts/verify_artifacts_are_not_missing.ios.test.js --testEnvironment node",
     "verify-artifacts:android": "jest ./scripts/verify_artifacts_are_not_missing.android.test.js --testEnvironment node"
@@ -32,7 +32,7 @@
     "moment": "^2.24.0",
     "react": "16.11.x",
     "react-native": "0.62.x",
-    "react-native-webview": "^11.2.3"
+    "react-native-webview": "11.4.4"
   },
   "devDependencies": {
     "@babel/core": "^7.8.7",
