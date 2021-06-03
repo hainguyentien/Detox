@@ -19,7 +19,7 @@
   "author": "Tal Kol <talkol@gmail.com>",
   "license": "MIT",
   "scripts": {
-    "build": "node scripts/build.js",
+    "build": "node init && node scripts/build.js",
     "lint": "eslint runners src scripts",
     "unit": "jest --coverage --verbose",
     "pretest": "npm run lint",
