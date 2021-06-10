@@ -1,13 +1,13 @@
 {
   "name": "example",
-  "version": "18.16.0",
+  "version": "18.17.0",
   "private": true,
   "scripts": {
-    "start": "react-native start",
+    "start": "node init && react-native start",
     "postinstall": "node scripts/postinstall.js",
-    "build:ios": "detox build --configuration ios.sim.debug",
-    "build:android-debug": "detox build --configuration android.emu.debug",
-    "build:android-release": "detox build --configuration android.emu.release",
+    "build:ios": "node init && detox build --configuration ios.sim.debug",
+    "build:android-debug": "node init && detox build --configuration android.emu.debug",
+    "build:android-release": "node init && detox build --configuration android.emu.release",
     "test:ios": "detox test --configuration ios.sim.debug",
     "test:android-debug": "detox test --configuration android.emu.debug",
     "test:android-release": "detox test --configuration android.emu.release",
@@ -25,7 +25,7 @@
   },
   "devDependencies": {
     "@types/mocha": "^8.2.0",
-    "detox": "^18.16.0",
+    "detox": "^18.17.0",
     "mocha": "^6.1.3",
     "ts-node": "^9.1.1",
     "typescript": "^4.1.3"
